@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-elefast}
+      PGDATA: /var/lib/postgresql/docker
+    ports:
+      - 5432:5432
+    tmpfs:
+      - /var/lib/postgresql/docker
+    command: -c fsync=off -c full_page_writes=off
+

@@ -1,0 +1,21 @@
+[project]
+name = "blog-cli"
+version = "0.1.0"
+description = ""
+readme = "README.md"
+authors = []
+requires-python = ">=3.14"
+dependencies = [
+    "blog-core",
+    "typer>=0.21.1",
+]
+
+[project.scripts]
+blog = "blog_cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9.22,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+blog-core = { workspace = true }

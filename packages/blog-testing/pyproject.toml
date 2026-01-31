@@ -1,0 +1,25 @@
+[project]
+name = "blog-testing"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Niclas van Eyk", email = "niclas.eyk@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "elefast[docker]>=0.1.0a2",
+    "psycopg[binary]>=3.3.2",
+    "pytest>=9.0.2",
+]
+
+[project.entry-points.pytest11]
+blog-testing = "blog_testing.pytest_plugin"
+
+[project.scripts]
+blog-testing = "blog_testing:main"
+
+[build-system]
+requires = ["uv_build>=0.9.22,<0.10.0"]
+build-backend = "uv_build"
+
